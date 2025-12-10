@@ -1,0 +1,20 @@
+mutation CreateUser($displayName: String!, $email: String!, $passwordHash: String!, $username: String!) @auth(level: USER) {
+  user_insert(data: {displayName: $displayName, email: $email, passwordHash: $passwordHash, username: $username, createdAt_expr: "request.time"})
+}
+
+query GetGymVisitsByUser($userId: UUID!) @auth(level: USER) {
+  gymVisits(where: {userId: {eq: $userId}}) {
+    id
+    visitDate
+    durationMinutes
+    notes
+  }
+}
+
+mutation CreateGymVisit($userId: UUID!, $visitDate: Date!, $durationMinutes: Int!, $notes: String) @auth(level: USER) {
+  gymVisit_insert(data: {userId: $userId, visitDate: $visitDate, durationMinutes: $durationMinutes, notes: $notes, createdAt_expr: "request.time"})
+}
+
+mutation UpdateGymVisit($id: UUID!, $visitDate: Date, $durationMinutes: Int, $notes: String) @auth(level: USER) {
+  gymVisit_update(id: $id, data: {visitDate: $visitDate, durationMinutes: $durationMinutes, notes: $notes})
+}

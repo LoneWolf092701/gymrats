@@ -1,0 +1,15 @@
+type User @table {
+  username: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  displayName: String
+  email: String
+}
+
+type GymVisit @table {
+  user: User!
+  visitDate: Date!
+  durationMinutes: Int!
+  createdAt: Timestamp!
+  notes: String
+}
